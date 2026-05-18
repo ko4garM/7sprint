@@ -109,8 +109,7 @@ func TestCafeSearch(t *testing.T) {
 			cafes := strings.Split(output, ",")
 			actualCount = len(cafes)
 			for _, entry := range cafes {
-				ok := strings.Contains(strings.ToLower(entry), strings.ToLower(v.search))
-				assert.True(t, ok)
+				assert.Contains(t, strings.ToLower(entry), strings.ToLower(v.search))
 			}
 		}
 		assert.Equal(t, v.wantCount, actualCount)
